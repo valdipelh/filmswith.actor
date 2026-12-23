@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Poster from './Poster.astro';
+import ActorCard from './ActorCard.astro';
+import SakhtvPromo from './SakhtvPromo.astro';
+import { creditsByKpId, titleUrl } from '../lib/load.ts';
+import { titleTitle, titleDescription, SITE_URL, canonicalUrl } from '../lib/seo.ts';
+import { typeLabel } from '../lib/format.ts';
+import type { Title } from '../lib/schemas.ts';
+
+interface Props {
+  title: Title;
+}
+
+const { title } = Astro.props;
+const name = title.titleRu || title.title;
+const cast = creditsByKpId.get(title.kpId) ?? [];
+const path = titleUrl(title.kpId);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': title.type === 'series' ? 'TVSeries' : 'Movie',
+    name,
+    ...(title.title && title.title !== name ? { alternateName: title.title } : {}),
+    ...(title.year ? { datePublished: String(title.year) } : {}),
+    ...(title.description ? { description: title.description.slice(0, 500) } : {}),
+    ...(title.kpRating ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: title.kpRating, bestRating: 10 } } : {}),
+    ...(title.genres.length ? { genre: title.genres } : {}),
+    ...(title.ageLimit !== null ? { contentRating: `${title.ageLimit}+` } : {}),
+    ...(title.runtime !== null ? { duration: `PT${title.runtime}M` } : {}),
+    ...(title.trailerUrl ? { trailer: { '@type': 'VideoObject', embedUrl: title.trailerUrl } } : {}),
+    ...(cast.length
+      ? {
+          actor: cast.map(({ person, credit }) => ({
+            '@type': 'Person',
+            name: person.name,
+            url: canonicalUrl(`/${person.slug}`),
+            ...(credit.character ? { characterName: credit.character } : {}),
+          })),
+        }
+      : {}),
+    url: canonicalUrl(path),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: SITE_URL },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: title.type === 'series' ? 'Сериалы' : 'Фильмы',
+        item: `${SITE_URL}/${title.type === 'series' ? 'series' : 'films'}/`,
+      },
+      { '@type': 'ListItem', position: 3, name, item: canonicalUrl(path) },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={titleTitle(title)}
+  description={titleDescription(title, cast.map(({ person }) => person.name))}
+  path={path}
+  jsonLd={jsonLd}
+  image={title.poster}
+>
+  {title.backdrop && (
+      <div
+        class="absolute inset-x-0 top-0 -z-10 h-72 bg-cover bg-center opacity-20 blur-sm"
+        style={`background-image: url('${title.backdrop}')`}
+        aria-hidden="true"
+      />
+    )}
+
+    <div class="container-page relative py-10">
+      <nav aria-label="Хлебные крошки" class="text-sm text-ink-500">
+      <a href="/" class="link-quiet">Главная</a>
+      <span class="mx-2">/</span>
+      <a href={title.type === 'series' ? '/series' : '/films'} class="link-quiet">
+        {title.type === 'series' ? 'Сериалы' : 'Фильмы'}
+      </a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-700">{name}</span>
+    </nav>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <aside>
+        <Poster url={title.poster} alt={`Постер: ${name}`} eager />
+        <div class="card mt-4 space-y-2.5 p-5 text-sm">
+          <div class="flex justify-between gap-4">
+            <span class="text-ink-500">Тип</span>
+            <span class="font-medium">{typeLabel(title.type)}</span>
+          </div>
+          {
+            title.year && (
+              <div class="flex justify-between gap-4">
+                <span class="text-ink-500">Год</span>
+                <span class="font-medium">{title.year}</span>
+              </div>
+            )
+          }
+          {
+            title.kpRating !== null && (
+              <div class="flex justify-between gap-4">
+                <span class="text-ink-500">Кинопоиск</span>
+                <span class="font-medium">{title.kpRating}</span>
+              </div>
+            )
+          }
+          {
+            title.imdbRating !== null && (
+              <div class="flex justify-between gap-4">
+                <span class="text-ink-500">IMDb</span>
+                <span class="font-medium">{title.imdbRating}</span>
+              </div>
+            )
+          }
+          {
+            title.genres.length > 0 && (
+              <div class="flex justify-between gap-4">
+                <span class="text-ink-500">Жанры</span>
+                <span class="font-medium text-right">{title.genres.join(', ')}</span>
+              </div>
+            )
+          }
+          {
+            title.ageLimit !== null && (
+              <div class="flex justify-between gap-4">
+                <span class="text-ink-500">Возраст</span>
+                <span class="font-medium">{title.ageLimit}+</span>
+              </div>
+            )
+          }
+          {
+            title.runtime !== null && (
+              <div class="flex justify-between gap-4">
+                <span class="text-ink-500">Хронометраж</span>
+                <span class="font-medium">{title.runtime} мин.</span>
+              </div>
+            )
+          }
+        </div>
+      </aside>
+
+      <section>
+        <h1 class="text-3xl font-extrabold sm:text-4xl">{name}</h1>
+        {
+          title.title && title.title !== name && (
+            <p class="mt-2 text-ink-500">Оригинальное название: {title.title}</p>
+          )
+        }
+        {
+          title.description && (
+            <p class="mt-5 max-w-3xl leading-relaxed text-ink-700">{title.description}</p>
+          )
+        }
+
+        <div class="mt-8">
+          <SakhtvPromo
+            heading={`Смотрите «${name}» бесплатно — 3 дня`}
+            text="Полный доступ к каталогу HD без рекламы. Регистрация за 30 секунд, банковская карта не нужна."
+            compact
+          />
+        </div>
+
+        <h2 class="mt-10 text-2xl font-bold">Актёрский состав</h2>
+        {
+          cast.length > 0 ? (
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+              {cast.map(({ person, credit }) => (
+                <div>
+                  <ActorCard person={person} works={person.credits.length} />
+                  {credit.character && (
+                    <p class="mt-1 px-3 text-xs text-ink-500">роль: {credit.character}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p class="mt-4 text-ink-600">
+              Профили участников этого проекта ещё не добавлены в каталог.
+            </p>
+          )
+        }
+
+        {
+          cast.length > 0 && (
+            <p class="mt-8 text-sm text-ink-500">
+              Показаны только те участники, у которых есть профиль в каталоге. Полный состав и роли —
+              в источниках.
+            </p>
+          )
+        }
+      </section>
+    </div>
+  </div>
+</BaseLayout>

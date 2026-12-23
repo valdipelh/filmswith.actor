@@ -1,0 +1,270 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ActorCard from '../components/ActorCard.astro';
+import SakhtvPromo from '../components/SakhtvPromo.astro';
+import { people, personBySlug, filmography, coActors, careerStart } from '../lib/load.ts';
+import { personTitle, personDescription, SITE_URL, canonicalUrl } from '../lib/seo.ts';
+import { ageAt, formatDate, initials, instrumentalCase, plural, typeLabel } from '../lib/format.ts';
+
+export async function getStaticPaths() {
+  return people.map((person) => ({ params: { slug: person.slug } }));
+}
+
+const { slug } = Astro.params;
+const person = personBySlug.get(slug!);
+
+if (!person) {
+  // getStaticPaths отдаёт только существующие профили — сюда попасть не должны.
+  throw new Error(`Профиль не найден: ${slug}`);
+}
+
+const works = filmography(person);
+const yearGroups = new Map<number | null, typeof works>();
+for (const entry of works) {
+  const list = yearGroups.get(entry.year) ?? [];
+  list.push(entry);
+  yearGroups.set(entry.year, list);
+}
+const years = [...yearGroups.entries()].sort((a, b) => (b[0] ?? 0) - (a[0] ?? 0));
+
+const partners = coActors.get(person.slug) ?? [];
+const age = ageAt(person.birthDate);
+const start = careerStart(person);
+const path = `/${person.slug}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: person.name,
+    url: canonicalUrl(path),
+    ...(person.birthDate ? { birthDate: person.birthDate } : {}),
+    ...(person.birthPlace ? { birthPlace: person.birthPlace } : {}),
+    ...(person.nameAlt.length ? { alternateName: person.nameAlt } : {}),
+    ...(person.bio ? { description: person.bio } : {}),
+    jobTitle: person.sex === 'female' ? 'Актриса' : 'Актёр',
+    knowsAbout: works.map((entry) => entry.titleName).filter(Boolean),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Каталог актёров', item: `${SITE_URL}/actors/` },
+      { '@type': 'ListItem', position: 3, name: person.name, item: canonicalUrl(path) },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={personTitle(person, works.length)}
+  description={personDescription(
+    person,
+    works.map((entry) => entry.titleName),
+  )}
+  path={path}
+  jsonLd={jsonLd}
+>
+  <div class="container-page py-10">
+    <nav aria-label="Хлебные крошки" class="text-sm text-ink-500">
+      <a href="/" class="link-quiet">Главная</a>
+      <span class="mx-2">/</span>
+      <a href="/actors/" class="link-quiet">Каталог актёров</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-700">{person.name}</span>
+    </nav>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-[20rem_minmax(0,1fr)]">
+      <!-- Карточка человека -->
+      <aside>
+        <div class="card p-6">
+          {person.photo ? (
+            <img
+              src={person.photo}
+              alt={person.name}
+              class="aspect-square w-full rounded-2xl object-cover object-top"
+              width={400}
+              height={400}
+              loading="eager"
+              fetchpriority="high"
+            />
+          ) : (
+            <div
+              class="flex aspect-square items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-800 text-5xl font-extrabold text-white"
+              aria-hidden="true"
+            >
+              {initials(person.name)}
+            </div>
+          )}
+
+          <h1 class="mt-5 text-2xl font-extrabold leading-tight">
+            Фильмы и сериалы с {instrumentalCase(person.name)}
+          </h1>
+
+          {person.emerging && <span class="badge-new mt-3">новое имя</span>}
+
+          <dl class="mt-5 space-y-2.5 border-t border-ink-100 pt-5 text-sm">
+            <div class="flex justify-between gap-4">
+              <dt class="text-ink-500">Профессий</dt>
+              <dd class="font-medium">
+                {person.sex === 'female' ? 'Актриса' : person.sex === 'male' ? 'Актёр' : 'Актёр / актриса'}
+              </dd>
+            </div>
+            {age !== null && (
+              <div class="flex justify-between gap-4">
+                <dt class="text-ink-500">Возраст</dt>
+                <dd class="font-medium">{age} {plural(age, ['год', 'года', 'лет'])}</dd>
+              </div>
+            )}
+            {person.birthPlace && (
+              <div class="flex justify-between gap-4">
+                <dt class="text-ink-500">Место рождения</dt>
+                <dd class="font-medium">{person.birthPlace}</dd>
+              </div>
+            )}
+            {start && (
+              <div class="flex justify-between gap-4">
+                <dt class="text-ink-500">Начало карьеры</dt>
+                <dd class="font-medium">{start}</dd>
+              </div>
+            )}
+            <div class="flex justify-between gap-4">
+              <dt class="text-ink-500">Работ в каталоге</dt>
+              <dd class="font-medium">{works.length}</dd>
+            </div>
+          </dl>
+        </div>
+
+        {person.sources.length > 0 && (
+          <div class="card mt-4 p-5 text-sm">
+            <h2 class="font-display text-xs font-bold uppercase tracking-wider text-ink-500">
+              Источники
+            </h2>
+            <ul class="mt-3 space-y-2">
+              {
+                person.sources.map((source) => (
+                  <li>
+                    <a
+                      href={source.url}
+                      rel="nofollow noopener"
+                      target="_blank"
+                      class="text-brand-700 hover:text-brand-800 hover:underline"
+                    >
+                      {source.note ?? source.url}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="mt-4 border-t border-ink-100 pt-3 text-xs text-ink-500">
+              Обновлено {formatDate(person.updatedAt)}
+            </p>
+          </div>
+        )}
+      </aside>
+
+      <!-- Фильмография -->
+      <section>
+        <SakhtvPromo
+          heading={`Смотрите работы ${instrumentalCase(person.name)} бесплатно — 3 дня`}
+          text="Полный доступ к каталогу HD без рекламы. Регистрация за 30 секунд, банковская карта не нужна."
+          compact
+        />
+
+        <h2 class="mt-8 text-2xl font-bold sm:text-3xl">Фильмография</h2>
+
+        {
+          works.length === 0 ? (
+            <p class="mt-4 text-ink-600">
+              Работы этого человека ещё не подтверждены — профиль появится в каталоге после проверки.
+            </p>
+          ) : (
+            <div class="mt-6 space-y-8">
+              {years.map(([year, list]) => (
+                <section>
+                  <h3 class="font-display text-lg font-bold text-ink-400">
+                    {year ?? 'Год неизвестен'}
+                  </h3>
+                  <ul class="mt-3 divide-y divide-ink-100 overflow-hidden rounded-xl bg-white ring-1 ring-ink-200">
+                    {list.map((entry) => (
+                      <li class="flex items-center gap-4 px-4 py-3">
+                        {entry.title?.poster ? (
+                          entry.url ? (
+                            <a href={entry.url} class="shrink-0" tabindex="-1" aria-hidden="true">
+                              <img
+                                src={entry.title.poster}
+                                alt=""
+                                class="h-16 w-11 rounded-md object-cover ring-1 ring-ink-200"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </a>
+                          ) : (
+                            <img
+                              src={entry.title.poster}
+                              alt=""
+                              class="h-16 w-11 shrink-0 rounded-md object-cover ring-1 ring-ink-200"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          )
+                        ) : (
+                          <span
+                            class="flex h-16 w-11 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-ink-200 to-ink-300"
+                            aria-hidden="true"
+                          />
+                        )}
+
+                        <span class="min-w-0 flex-1">
+                          <span class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                            {entry.url ? (
+                              <a
+                                href={entry.url}
+                                class="font-medium text-ink-900 hover:text-brand-700"
+                              >
+                                {entry.titleName}
+                              </a>
+                            ) : (
+                              <span class="font-medium text-ink-900">{entry.titleName}</span>
+                            )}
+                            {entry.type && (
+                              <span class="badge-type">{typeLabel(entry.type)}</span>
+                            )}
+                          </span>
+                          {(entry.credit.character || entry.credit.role) && (
+                            <span class="mt-0.5 block truncate text-sm text-ink-600">
+                              {entry.credit.character
+                                ? `— ${entry.credit.character}`
+                                : entry.credit.role}
+                            </span>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          )
+        }
+
+        {
+          partners.length > 0 && (
+            <section class="mt-12">
+              <h2 class="text-2xl font-bold">Часто снимается с</h2>
+              <p class="mt-2 text-ink-600">
+                Актёры, с которыми у {person.name} есть общие работы.
+              </p>
+              <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                {partners.map((partner) => (
+                  <ActorCard person={partner.person} works={partner.shared} />
+                ))}
+              </div>
+            </section>
+          )
+        }
+      </section>
+    </div>
+  </div>
+</BaseLayout>

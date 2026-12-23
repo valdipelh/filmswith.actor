@@ -1,0 +1,36 @@
+{
+  "name": "filmswith-actor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "npm run data:lint && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "data:sync": "tsx scripts/sync-titles.ts",
+    "data:lint": "tsx scripts/data-lint.ts",
+    "data:cast": "tsx scripts/fetch-cast.ts",
+    "data:year": "tsx scripts/set-year.ts",
+    "data:people-photos": "tsx scripts/fetch-people-photos.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/unbounded": "^5.3.0",
+    "astro": "^7.2.2",
+    "tailwindcss": "^4.3.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.11",
+    "@tailwindcss/postcss": "^4.3.3",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

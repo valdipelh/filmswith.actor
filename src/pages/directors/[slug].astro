@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SakhtvPromo from '../../components/SakhtvPromo.astro';
+import { directors } from '../../lib/load.ts';
+import { SITE_NAME } from '../../lib/seo.ts';
+import { initials, genitiveCase } from '../../lib/format.ts';
+
+export async function getStaticPaths() {
+ return directors.map((director) => ({ params: { slug: director.slug } }));
+}
+
+const { slug } = Astro.params;
+const director = directors.find((d) => d.slug === slug);
+
+if (!director) {
+ throw new Error(`Режиссёр не найден: ${slug}`);
+}
+
+const titleText = `Фильмы и сериалы режиссёра ${genitiveCase(director.name)} | ${SITE_NAME}`;
+const description = `${director.works} ${director.works === 1 ? 'фильм и сериал' : director.works < 5 ? 'фильма и сериала' : 'фильмов и сериалов'} режиссёра ${director.name}: фильмография, список работ по годам.`;
+const path = `/directors/${director.slug}`;
+---
+
+<BaseLayout title={titleText} description={description} path={path}>
+ <div class="container-page py-10">
+ <nav aria-label="Хлебные крошки" class="text-sm text-ink-500">
+ <a href="/" class="link-quiet">Главная</a>
+ <span class="mx-2">/</span>
+ <a href="/directors/" class="link-quiet">Каталог режиссёров</a>
+ <span class="mx-2">/</span>
+ <span class="text-ink-700">{director.name}</span>
+ </nav>
+
+ <div class="mt-8 grid gap-10 lg:grid-cols-[20rem_minmax(0,1fr)]">
+ <aside>
+ <div class="card p-6">
+ {director.photo ? (
+ <img
+ src={director.photo}
+ alt={director.name}
+ class="aspect-square w-full rounded-2xl object-cover object-top"
+ width="400"
+ height="400"
+ loading="eager"
+ fetchpriority="high"
+ />
+ ) : (
+ <div
+ class="flex aspect-square w-full items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-4xl font-bold text-white"
+ aria-hidden="true"
+ >
+ {initials(director.name)}
+ </div>
+ )}
+
+ <h1 class="mt-5 text-2xl font-extrabold leading-tight">
+ Фильмы и сериалы режиссёра {genitiveCase(director.name)}
+ </h1>
+ <span class="badge-type mt-3">режиссёр</span>
+
+ <dl class="mt-5 space-y-2.5 border-t border-ink-100 pt-5 text-sm">
+ <div class="flex justify-between gap-4">
+ <dt class="text-ink-500">Работ в каталоге</dt>
+ <dd class="font-medium">{director.works}</dd>
+ </div>
+ </dl>
+ </div>
+ </aside>
+
+ <section>
+ <SakhtvPromo
+ heading={`Смотрите работы режиссёра ${genitiveCase(director.name)} бесплатно — 3 дня`}
+ text="Полный доступ к каталогу HD без рекламы. Регистрация за 30 секунд, банковская карта не нужна."
+ compact
+ />
+
+ <h2 class="mt-8 text-2xl font-bold sm:text-3xl">Фильмография</h2>
+
+ {(() => {
+ const byYear = new Map<number | null, typeof director.titles>();
+ for (const t of director.titles) {
+ const key = t.year ?? null;
+ const list = byYear.get(key) ?? [];
+ list.push(t);
+ byYear.set(key, list);
+ }
+ const sortedYears = [...byYear.keys()].sort((a, b) => (b ?? 0) - (a ?? 0));
+
+ return (
+ <div class="mt-6 space-y-8">
+ {sortedYears.map((year) => (
+ <section>
+ <h3 class="font-display text-lg font-bold text-ink-400">
+ {year ?? 'Год неизвестен'}
+ </h3>
+ <ul class="mt-3 divide-y divide-ink-100 overflow-hidden rounded-xl bg-white ring-1 ring-ink-200">
+ {(byYear.get(year) ?? []).map((t) => (
+ <li class="flex items-center gap-4 px-4 py-3">
+ <a href={`/${t.type === 'series' ? 'series' : 'films'}/${t.slug}/`} class="shrink-0" tabindex="-1" aria-hidden="true">
+ {t.poster ? (
+ <img
+ src={t.poster}
+ alt=""
+ class="h-16 w-11 rounded-md object-cover ring-1 ring-ink-200"
+ loading="lazy"
+ decoding="async"
+ />
+ ) : (
+ <span class="flex h-16 w-11 items-center justify-center rounded-md bg-ink-100 text-xs text-ink-400 ring-1 ring-ink-200">
+ Нет
+ </span>
+ )}
+ </a>
+ <span class="min-w-0 flex-1">
+ <span class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+ <a href={`/${t.type === 'series' ? 'series' : 'films'}/${t.slug}/`} class="font-medium text-ink-900 hover:text-brand-700">
+ {t.title}
+ </a>
+ <span class="badge-type">{t.type === 'series' ? 'Сериал' : 'Фильм'}</span>
+ </span>
+ </span>
+ </li>
+ ))}
+ </ul>
+ </section>
+ ))}
+ </div>
+ );
+ })()}
+ </section>
+ </div>
+ </div>
+</BaseLayout>

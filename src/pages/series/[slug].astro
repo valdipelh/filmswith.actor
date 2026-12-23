@@ -1,0 +1,20 @@
+---
+import TitlePage from '../../components/TitlePage.astro';
+import { allTitles, titleSlugByKpId } from '../../lib/load.ts';
+import type { Title } from '../../lib/schemas.ts';
+
+export async function getStaticPaths() {
+  return allTitles
+    .filter((title) => title.type === 'series')
+    .map((title) => ({ params: { slug: titleSlugByKpId.get(title.kpId)! } }));
+}
+
+const { slug } = Astro.params;
+const title = allTitles.find((item) => titleSlugByKpId.get(item.kpId) === slug) as Title | undefined;
+
+if (!title) {
+  throw new Error(`Сериал не найден: ${slug}`);
+}
+---
+
+<TitlePage title={title} />

@@ -1,0 +1,29 @@
+---
+import { alphabetLetters } from '../lib/load.ts';
+
+interface Props {
+  /** Буква, выбранная в каталоге (A-Z) */
+  active?: string | null;
+}
+
+const { active = null } = Astro.props;
+const letters = alphabetLetters.length ? alphabetLetters : ['А'];
+---
+
+<nav aria-label="Алфавитный указатель" class="flex flex-wrap gap-1">
+  {
+    letters.map((letter) => (
+      <a
+        href={`/actors/#letter-${encodeURIComponent(letter)}`}
+        aria-current={active === letter ? 'true' : undefined}
+        class={`flex h-8 w-8 items-center justify-center rounded-lg text-sm font-medium transition ${
+          active === letter
+            ? 'bg-brand-600 text-white'
+            : 'bg-white text-ink-600 ring-1 ring-ink-200 hover:bg-ink-100'
+        }`}
+      >
+        {letter}
+      </a>
+    ))
+  }
+</nav>

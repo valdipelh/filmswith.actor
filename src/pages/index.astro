@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ActorCard from '../components/ActorCard.astro';
+import TitleCard from '../components/TitleCard.astro';
+import { emergingPeople, newestPeople, newestTitles, people, linkedTitles, creditsByKpId, directors } from '../lib/load.ts';
+import { posterUrl } from '../lib/poster.ts';
+import { SITE_NAME, SITE_URL } from '../lib/seo.ts';
+
+const emerging = emergingPeople(12);
+const newest = newestPeople(12).filter((person) => !emerging.some((item) => item.slug === person.slug));
+const titles = newestTitles(8);
+
+// Собираем набор портретов для «облака» на главной (актёры + режиссёры).
+// Ссылки нормализуем через posterUrl, чтобы хосты CDN были корректными.
+const portraitPool = [
+  ...people.map((p) => ({ photo: p.photo, name: p.name })),
+  ...directors.map((d) => ({ photo: d.photo, name: d.name })),
+]
+  .map((item) => ({ ...item, photo: posterUrl(item.photo) }))
+  .filter((item): item is { photo: string; name: string } => Boolean(item.photo))
+  .sort(() => Math.random() - 0.5)
+  .slice(0, 24);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url: SITE_URL,
+    inLanguage: 'ru-RU',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+  },
+];
+---
+
+<BaseLayout
+  title={`Фильмы и сериалы с российскими актёрами — фильмография | ${SITE_NAME}`}
+  description="Портал о российских актёрах и актрисах: фильмография по годам, роли, дебюты. Начинаем с молодых и малоизвестных имён."
+  path="/"
+  jsonLd={jsonLd}
+>
+  <!-- Hero: текстовый — быстрый LCP без тяжёлой картинки -->
+  <section class="border-b border-ink-200 bg-white">
+    <div class="container-page grid gap-10 py-14 lg:grid-cols-[1.2fr_1fr] lg:py-20">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-600">
+          Каталог российского кино
+        </p>
+        <h1 class="mt-4 text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
+          Открываем новые имена
+        </h1>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-ink-600">
+          Здесь собираем фильмографию актёров и актрис — с ролями, персонажами и годами.
+          Начинаем с тех, кого зритель недавно увидел в сериале, и хочет найти по имени.
+        </p>
+
+        <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+          <div>
+            <dt class="text-sm text-ink-500">В каталоге</dt>
+            <dd class="font-display text-2xl font-bold">{people.length}</dd>
+          </div>
+          <div>
+            <dt class="text-sm text-ink-500">Фильмов и сериалов</dt>
+            <dd class="font-display text-2xl font-bold">{linkedTitles.length}</dd>
+          </div>
+          <div>
+            <dt class="text-sm text-ink-500">Ролей в каталоге</dt>
+            <dd class="font-display text-2xl font-bold">
+              {[...creditsByKpId.values()].reduce((sum, list) => sum + list.length, 0)}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="rounded-3xl bg-gradient-to-br from-brand-600 via-brand-700 to-ink-900 p-8 text-white">
+        <h2 class="font-display text-xl font-bold">Люди каталога</h2>
+        <p class="mt-3 text-sm leading-relaxed text-white/80">
+          Актёры и режиссёры из открытых каталогов и профилей — каждый с подтверждённой фильмографией.
+        </p>
+
+        <div class="mt-6 grid grid-cols-4 gap-2">
+          {portraitPool.map((item) => (
+            <div class="overflow-hidden rounded-xl ring-1 ring-white/15">
+              <img
+                src={item.photo}
+                alt={item.name}
+                class="aspect-square h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))}
+        </div>
+
+        <a
+          href="/about/"
+          class="mt-7 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50"
+        >
+          О проекте
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {
+    emerging.length > 0 && (
+      <section class="container-page py-14">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold sm:text-3xl">Новые имена</h2>
+            <p class="mt-2 text-ink-600">
+              Молодые артисты второго плана — те, кого мы открываем первыми.
+            </p>
+          </div>
+          <a href="/actors/" class="text-sm font-semibold text-brand-700 hover:text-brand-800">
+            Весь каталог →
+          </a>
+        </div>
+
+        <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {emerging.map((person) => (
+            <ActorCard person={person} works={person.credits.length} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    newest.length > 0 && (
+      <section class="border-t border-ink-200 bg-white py-14">
+        <div class="container-page">
+          <h2 class="text-2xl font-bold sm:text-3xl">Недавно в каталоге</h2>
+          <p class="mt-2 text-ink-600">Профили, добавленные в последние дни.</p>
+
+          <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {newest.map((person) => (
+              <ActorCard person={person} works={person.credits.length} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    titles.length > 0 && (
+      <section class="container-page py-14">
+        <h2 class="text-2xl font-bold sm:text-3xl">Фильмы и сериалы в каталоге</h2>
+        <p class="mt-2 text-ink-600">
+          Произведения, по которым уже можно посмотреть состав и роли.
+        </p>
+
+        <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {titles.map((title) => (
+            <TitleCard
+              title={title}
+              actors={(creditsByKpId.get(title.kpId) ?? []).length}
+            />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

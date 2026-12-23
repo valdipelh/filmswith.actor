@@ -1,0 +1,939 @@
+{
+  "kpId": "5365497",
+  "title": "Цикады",
+  "type": "series",
+  "fetchedAt": "2026-10-20",
+  "sources": [
+    "https://epscape.com/series/tsikady/people",
+    "https://www.afisha.ru/movie/cikady-295011/cast/",
+    "https://etokino.ru/serial/486/actors/",
+    "https://www.kinoafisha.info/series/8765/seasons/s1/cast/"
+  ],
+  "cast": [
+    {
+      "name": "Григорий Верник",
+      "realName": null,
+      "role": "Актер",
+      "character": "Антон Алексеев",
+      "personUrl": "https://www.afisha.ru/people/grigoriy-vernik-398919/",
+      "kpId": "398919",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Софья Аржаных",
+      "realName": null,
+      "role": "Актриса",
+      "character": "Алина Тростянецкая",
+      "personUrl": "https://www.afisha.ru/people/sofya-arzhanyh-770822/",
+      "kpId": "770822",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Илья Виногорский",
+      "realName": null,
+      "role": "Актер",
+      "character": "Марк Филатов",
+      "personUrl": "https://www.afisha.ru/people/ilya-vinogorskiy-751544/",
+      "kpId": "751544",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Екатерина Воронина",
+      "realName": null,
+      "role": "Актриса",
+      "character": "Соня Карпова",
+      "personUrl": "https://www.afisha.ru/people/ekaterina-voronina-684785/",
+      "kpId": "684785",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Кирилл Буханцев",
+      "realName": null,
+      "role": "Актер",
+      "character": "Алексей Костенко",
+      "personUrl": "https://www.afisha.ru/people/kirill-buhancev-755927/",
+      "kpId": "755927",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Ирина Паутова",
+      "realName": null,
+      "role": "Актриса",
+      "character": "Катя Дмитриева",
+      "personUrl": "https://www.afisha.ru/people/irina-pautova-733852/",
+      "kpId": "733852",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Сергей Городничий",
+      "realName": null,
+      "role": "Актер",
+      "character": "Вадим Денисов",
+      "personUrl": "https://www.afisha.ru/people/sergey-gorodnichiy-665950/",
+      "kpId": "665950",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Савелий Наумов",
+      "realName": null,
+      "role": "Актер",
+      "character": "Семён Билан",
+      "personUrl": "https://www.afisha.ru/people/saveliy-naumov-733808/",
+      "kpId": "733808",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/"
+      ]
+    },
+    {
+      "name": "Диана Огай",
+      "realName": null,
+      "role": null,
+      "character": "Слава Ким",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Екатерина Мезина",
+      "realName": null,
+      "role": null,
+      "character": "Полина",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Маргарита Мезина",
+      "realName": null,
+      "role": null,
+      "character": "Кристина",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Анна Завтур",
+      "realName": null,
+      "role": null,
+      "character": "Елена Сальникова",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Виктория Толстоганова",
+      "realName": null,
+      "role": "Актриса",
+      "character": "Нина Витте",
+      "personUrl": "https://www.afisha.ru/people/viktoriya-tolstoganova-287501/",
+      "kpId": "287501",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Александр Паль",
+      "realName": null,
+      "role": null,
+      "character": "Геннадий Сухов",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Артём Быстров",
+      "realName": null,
+      "role": "Актер",
+      "character": "Андрей Толбоев",
+      "personUrl": "https://www.afisha.ru/people/artem-bystrov-292739/",
+      "kpId": "292739",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Евгений Стычкин",
+      "realName": null,
+      "role": "Актер",
+      "character": "Роман Алексеев",
+      "personUrl": "https://www.afisha.ru/people/evgeniy-stychkin-287685/",
+      "kpId": "287685",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Мария Валешная",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Ольга Сутулова",
+      "realName": null,
+      "role": "Актриса",
+      "character": "Ольга Тростянецкая",
+      "personUrl": "https://www.afisha.ru/people/olga-sutulova-277370/",
+      "kpId": "277370",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Сергей Уманов",
+      "realName": null,
+      "role": "Актер",
+      "character": "Дмитрий Тростянецкий",
+      "personUrl": "https://www.afisha.ru/people/sergey-umanov-288587/",
+      "kpId": "288587",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/"
+      ]
+    },
+    {
+      "name": "Елизавета Боярская",
+      "realName": null,
+      "role": "Актриса",
+      "character": "Оксана Филатова",
+      "personUrl": "https://www.afisha.ru/people/elizaveta-boyarskaya-282637/",
+      "kpId": "282637",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Евгений Санников",
+      "realName": null,
+      "role": "Актер",
+      "character": "Олег Филатов",
+      "personUrl": "https://www.afisha.ru/people/evgeniy-sannikov-423831/",
+      "kpId": "423831",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/"
+      ]
+    },
+    {
+      "name": "Алена Бондарчук",
+      "realName": null,
+      "role": null,
+      "character": "Людмила Карпова",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Ксения Рябинкина",
+      "realName": null,
+      "role": "Актриса",
+      "character": "Валентина Костенко",
+      "personUrl": "https://www.afisha.ru/people/kseniya-ryabinkina-333426/",
+      "kpId": "333426",
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://www.afisha.ru/movie/cikady-295011/cast/"
+      ]
+    },
+    {
+      "name": "Александр Голубков",
+      "realName": null,
+      "role": null,
+      "character": "Владимир Белан",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Александр Доронин",
+      "realName": null,
+      "role": null,
+      "character": "Михаил Дмитриев",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Мария Слидовкер",
+      "realName": null,
+      "role": null,
+      "character": "Виктория Дмитриева",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Евгений Миллер",
+      "realName": null,
+      "role": null,
+      "character": "Иван Денисов",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Елена Радевич",
+      "realName": null,
+      "role": null,
+      "character": "Любовь Денисова",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Анастасия Гайворонская",
+      "realName": null,
+      "role": null,
+      "character": "Эля Белан",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Андрей Титченко",
+      "realName": null,
+      "role": null,
+      "character": "Буба Белан",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Софья Кругова",
+      "realName": null,
+      "role": null,
+      "character": "Аня Дмитриева",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Никита Еленев",
+      "realName": null,
+      "role": null,
+      "character": "Пьер",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Петр Нечипоренко",
+      "realName": null,
+      "role": null,
+      "character": "Сын Пьера",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Нелли Хапёрская",
+      "realName": null,
+      "role": null,
+      "character": "Нечаева",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Игорь Гудеев",
+      "realName": null,
+      "role": null,
+      "character": "Иван Чуйко",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Юлия Силаева",
+      "realName": null,
+      "role": null,
+      "character": "Юлия Попова",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Александр Танхилевич",
+      "realName": null,
+      "role": null,
+      "character": "Валерий Лотман",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Сергей Каплунов",
+      "realName": null,
+      "role": null,
+      "character": "Учитель химии",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Анна Славина",
+      "realName": null,
+      "role": null,
+      "character": "Учитель музыки",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Наталья Ушакова",
+      "realName": null,
+      "role": null,
+      "character": "Учитель алгебры",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Владимир Канухин",
+      "realName": null,
+      "role": null,
+      "character": "Врач скорой помощи",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Арарат Айвазян",
+      "realName": null,
+      "role": null,
+      "character": "Прохожий с собакой",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Эрика Булатая",
+      "realName": null,
+      "role": null,
+      "character": "Учитель музыки Алины",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Вероника Тимофеева",
+      "realName": null,
+      "role": null,
+      "character": "Экскурсовод",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Тарас Епифанцев",
+      "realName": null,
+      "role": null,
+      "character": "Тренер по фехтованию",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Ксения Савицкая",
+      "realName": null,
+      "role": null,
+      "character": "Мария Сухова",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Артур Чиргадзе",
+      "realName": null,
+      "role": null,
+      "character": "Ветеринар",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Павел Майков",
+      "realName": null,
+      "role": null,
+      "character": "Таксист",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Нина Славнова",
+      "realName": null,
+      "role": null,
+      "character": "Соседка",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Нина Гогаева",
+      "realName": null,
+      "role": null,
+      "character": "Адвокат",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Аркадий Шварцер",
+      "realName": null,
+      "role": null,
+      "character": "Адвокат",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Диана Деева",
+      "realName": null,
+      "role": null,
+      "character": "Одноклассница",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Лада Мартынова",
+      "realName": null,
+      "role": null,
+      "character": "Одноклассница",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Валерия Рыбина",
+      "realName": null,
+      "role": null,
+      "character": "Одноклассница",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Анфиса Семина",
+      "realName": null,
+      "role": null,
+      "character": "Одноклассница",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Анастасия Субботина",
+      "realName": null,
+      "role": null,
+      "character": "Одноклассница",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Анастасия Уфимцева",
+      "realName": null,
+      "role": null,
+      "character": "Одноклассница",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "София Эйвазова",
+      "realName": null,
+      "role": null,
+      "character": "Одноклассница",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Дмитрий Ковган",
+      "realName": null,
+      "role": null,
+      "character": "Одноклассник",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Арсений Орлов",
+      "realName": null,
+      "role": null,
+      "character": "Одноклассник",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Алексей Черкасов",
+      "realName": null,
+      "role": null,
+      "character": "Одноклассник",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Фёдор Шувалов",
+      "realName": null,
+      "role": null,
+      "character": "Одноклассник",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Марк-Малик Мурашкин",
+      "realName": null,
+      "role": null,
+      "character": "Антон Алексеев в 8 лет",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Анна-Мария Янковская",
+      "realName": null,
+      "role": null,
+      "character": "Алина Тростянецкая в 8 лет",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Марсель Зарайский",
+      "realName": null,
+      "role": null,
+      "character": "Марк Филатов в 8 лет",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Екатерина Власенко",
+      "realName": null,
+      "role": null,
+      "character": "Соня Карпова в 8 лет",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Александр Наумов",
+      "realName": null,
+      "role": null,
+      "character": "Семён Белан в 8 лет",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Роман Обухов",
+      "realName": null,
+      "role": null,
+      "character": "Алексей Костенко в 6 лет",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Алексей Охлопков",
+      "realName": null,
+      "role": null,
+      "character": "Алексей Костенко в 8 лет",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Вероника Волоха",
+      "realName": null,
+      "role": null,
+      "character": "Катя Дмитриева в 8 лет",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Филипп Соколов",
+      "realName": null,
+      "role": null,
+      "character": "Вадим Денисов в 6 лет",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Феодор Кирсанов",
+      "realName": null,
+      "role": null,
+      "character": "Вадим Денисов в 8 лет",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Анна Разумовская",
+      "realName": null,
+      "role": null,
+      "character": "Кристина в 8 лет",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Виктория Разумовская",
+      "realName": null,
+      "role": null,
+      "character": "Полина в 8 лет",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Даниил Колесов",
+      "realName": null,
+      "role": null,
+      "character": "школьник в костюме космонавта",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/tsikady/people"
+      ]
+    },
+    {
+      "name": "Екатерина Варнава",
+      "realName": null,
+      "role": "Актриса",
+      "character": null,
+      "personUrl": "https://www.afisha.ru/people/ekaterina-varnava-378395/",
+      "kpId": "378395",
+      "foundOn": [
+        "https://www.afisha.ru/movie/cikady-295011/cast/",
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Аделия Абдулова",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Александра Ремизова",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Дмитрий Нелидов",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Станислав Довжик",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    },
+    {
+      "name": "Ольга Филипук",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/486/actors/"
+      ]
+    }
+  ]
+}

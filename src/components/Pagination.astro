@@ -1,0 +1,84 @@
+---
+/**
+ * Навигация по страницам — серверная пагинация.
+ * Используется в каталогах актёров, фильмов, сериалов.
+ *
+ * Props:
+ *   - pages: массив номеров страниц для отображения (1, 2, …, 10)
+ *   - current: текущая страница (1-based)
+ *   - prev / next: номера предыдущей/следующей страницы или null
+ *   - buildUrl: функция, которая по номеру страницы возвращает URL
+ *     (например `(n) => `/actors/${n === 1 ? '' : n + '/'}`)
+ */
+
+interface Props {
+ pages: number[];
+ current: number;
+ prev: number | null;
+ next: number | null;
+ totalPages: number;
+ buildUrl: (page: number) => string;
+}
+
+const { pages, current, prev, next, totalPages, buildUrl } = Astro.props;
+
+if (totalPages <= 1) return;
+---
+
+<nav aria-label="Навигация по страницам" class="mt-10 flex flex-wrap items-center justify-center gap-1.5">
+ {prev && (
+ <a
+ href={buildUrl(prev)}
+ rel="prev"
+ class="flex h-9 items-center gap-1 rounded-full bg-white px-3.5 text-sm font-medium text-ink-700 ring-1 ring-ink-200 transition hover:bg-brand-50 hover:text-brand-700"
+ >
+ <span aria-hidden="true">←</span>
+ <span class="hidden sm:inline">Назад</span>
+ </a>
+ )}
+
+ {pages.map((page, idx) => {
+ const showGap =
+ idx > 0 && page - pages[idx - 1] > 1;
+ const isCurrent = page === current;
+ const href = buildUrl(page);
+
+ return (
+ <>
+ {showGap && (
+ <span class="px-1 text-ink-400" aria-hidden="true">…</span>
+ )}
+ {isCurrent ? (
+ <span
+ aria-current="page"
+ class="flex h-9 min-w-9 items-center justify-center rounded-full bg-ink-900 px-3 text-sm font-semibold text-white"
+ >
+ {page}
+ </span>
+ ) : (
+ <a
+ href={href}
+ class="flex h-9 min-w-9 items-center justify-center rounded-full bg-white px-3 text-sm font-medium text-ink-700 ring-1 ring-ink-200 transition hover:bg-brand-50 hover:text-brand-700"
+ >
+ {page}
+ </a>
+ )}
+ </>
+ );
+ })}
+
+ {next && (
+ <a
+ href={buildUrl(next)}
+ rel="next"
+ class="flex h-9 items-center gap-1 rounded-full bg-white px-3.5 text-sm font-medium text-ink-700 ring-1 ring-ink-200 transition hover:bg-brand-50 hover:text-brand-700"
+ >
+ <span class="hidden sm:inline">Вперёд</span>
+ <span aria-hidden="true">→</span>
+ </a>
+ )}
+</nav>
+
+<p class="mt-3 text-center text-xs text-ink-400">
+ Страница {current} из {totalPages}
+</p>

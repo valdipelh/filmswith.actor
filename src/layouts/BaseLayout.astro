@@ -1,0 +1,73 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/unbounded';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_NAME, SITE_URL, canonicalUrl } from '../lib/seo.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Путь без домена, напр. /makar-hlebnikov */
+  path: string;
+  /** Объекты Schema.org для JSON-LD */
+  jsonLd?: Record<string, unknown>[];
+  /** Изображение для OG */
+  image?: string | null;
+  /** Не индексировать страницу */
+  noindex?: boolean;
+  /** URL предыдущей страницы пагинации */
+  prevPage?: string | null;
+  /** URL следующей страницы пагинации */
+  nextPage?: string | null;
+}
+
+const { title, description, path, jsonLd = [], image = null, noindex = false, prevPage = null, nextPage = null } = Astro.props;
+const canonical = canonicalUrl(path);
+const ogImage = image ? new URL(image, SITE_URL).toString() : null;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {prevPage && <link rel="prev" href={new URL(prevPage, SITE_URL).toString()} />}
+    {nextPage && <link rel="next" href={new URL(nextPage, SITE_URL).toString()} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#e11d48" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="ru_RU" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content="400" />}
+    {ogImage && <meta property="og:image:height" content="600" />}
+    {ogImage && <meta property="og:image:alt" content={title} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {jsonLd.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:shadow-lg"
+    >
+      Перейти к содержимому
+    </a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

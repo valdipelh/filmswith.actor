@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { people } from '../lib/load.ts';
+import { SITE_NAME } from '../lib/seo.ts';
+---
+
+<BaseLayout
+  title={`О проекте — база российских актёров | ${SITE_NAME}`}
+  description="filmswith.actor — портал о российских актёрах и их фильмографии. Как собираются данные, что проверяется и какие источники используются."
+  path="/about"
+>
+  <div class="container-page max-w-3xl py-14">
+    <h1 class="text-3xl font-extrabold sm:text-4xl">О проекте</h1>
+
+    <div class="mt-6 space-y-5 leading-relaxed text-ink-700">
+      <p>
+        filmswith.actor — справочник о российских актёрах и актрисах. Сейчас в каталоге
+        {people.length} профилей.
+      </p>
+
+      <h2 class="pt-4 text-xl font-bold">Зачем</h2>
+      <p>
+        Зритель посмотрел сериал, запомнил артиста и хочет найти его по имени — а в ответ получает
+        либо пустую страницу, либо перегруженный сайт-агрегатор. Мы собираем аккуратные профили:
+        фильмография по годам, роли и персонажи, связь с другими работами.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

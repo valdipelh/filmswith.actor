@@ -1,0 +1,45 @@
+---
+import type { Person } from '../lib/schemas.ts';
+import { initials } from '../lib/format.ts';
+
+interface Props {
+  person: Person;
+  works: number;
+  /** Показывать ссылку (в каталоге — да, в «новых именах» — по контексту) */
+  href?: string;
+}
+
+const { person, works, href = `/${person.slug}/` } = Astro.props;
+---
+
+<a
+  href={href}
+  class="card group flex items-center gap-4 p-3 transition hover:border-brand-200 hover:shadow-md"
+>
+  {person.photo ? (
+    <img
+      src={person.photo}
+      alt={person.name}
+      class="h-14 w-14 shrink-0 rounded-xl object-cover"
+      loading="lazy"
+      decoding="async"
+    />
+  ) : (
+    <span
+      class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-lg font-bold text-white"
+      aria-hidden="true"
+    >
+      {initials(person.name)}
+    </span>
+  )}
+
+  <span class="min-w-0">
+    <span class="block truncate font-medium text-ink-900 group-hover:text-brand-700">
+      {person.name}
+    </span>
+    <span class="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-ink-500">
+      <span>{works} {works === 1 ? 'работа' : 'работ'}</span>
+      {person.emerging && <span class="badge-new">новое имя</span>}
+    </span>
+  </span>
+</a>

@@ -1,0 +1,21 @@
+{
+  "kpId": "5047299",
+  "title": "Кончится лето",
+  "type": "film",
+  "fetchedAt": "2026-10-20",
+  "sources": [
+    "https://www.afisha.ru/movie/konchitsya-leto-295511/cast/"
+  ],
+  "cast": [
+    {
+      "name": "Сергей Шолохов",
+      "realName": null,
+      "role": "Режиссер",
+      "personUrl": "https://www.afisha.ru/people/sergey-sholohov-317313/",
+      "kpId": "317313",
+      "foundOn": [
+        "https://www.afisha.ru/movie/konchitsya-leto-295511/cast/"
+      ]
+    }
+  ]
+}

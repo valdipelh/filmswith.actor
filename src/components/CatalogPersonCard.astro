@@ -1,0 +1,84 @@
+---
+import { initials } from '../lib/format.ts';
+
+interface Props {
+  name: string;
+  photo: string | null;
+  works: number;
+  /** Ссылка на профиль (если человек есть среди курируемых) */
+  href?: string | null;
+  /** Подпись роли, напр. «режиссёр» */
+  badge?: string | undefined;
+  /** Отметка «есть профиль» */
+  hasProfile?: boolean;
+}
+
+const { name, photo, works, href = null, badge, hasProfile = false } = Astro.props;
+const worksLabel = works === 1 ? 'работа' : works < 5 ? 'работы' : 'работ';
+
+const classes =
+  'card group flex items-center gap-4 p-3 transition hover:border-brand-200 hover:shadow-md';
+---
+
+{
+  href ? (
+    <a href={href} class={classes} data-catalog-person data-name={name.toLowerCase()}>
+      {photo ? (
+        <img
+          src={photo}
+          alt={name}
+          class="h-14 w-14 shrink-0 rounded-xl object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <span
+          class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-lg font-bold text-white"
+          aria-hidden="true"
+        >
+          {initials(name)}
+        </span>
+      )}
+
+      <span class="min-w-0">
+        <span class="block truncate font-medium text-ink-900 group-hover:text-brand-700">{name}</span>
+        <span class="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-ink-500">
+          <span>
+            {works} {worksLabel}
+          </span>
+          {badge && <span class="badge-type">{badge}</span>}
+          {hasProfile && <span class="badge-new">профиль</span>}
+        </span>
+      </span>
+    </a>
+  ) : (
+    <div class={classes} data-catalog-person data-name={name.toLowerCase()}>
+      {photo ? (
+        <img
+          src={photo}
+          alt={name}
+          class="h-14 w-14 shrink-0 rounded-xl object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <span
+          class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-ink-200 to-ink-300 text-lg font-bold text-ink-500"
+          aria-hidden="true"
+        >
+          {initials(name)}
+        </span>
+      )}
+
+      <span class="min-w-0">
+        <span class="block truncate font-medium text-ink-900">{name}</span>
+        <span class="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-ink-500">
+          <span>
+            {works} {worksLabel}
+          </span>
+          {badge && <span class="badge-type">{badge}</span>}
+        </span>
+      </span>
+    </div>
+  )
+}

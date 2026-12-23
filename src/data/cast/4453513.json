@@ -1,0 +1,331 @@
+{
+  "kpId": "4453513",
+  "title": "Пингвины моей мамы",
+  "type": "series",
+  "fetchedAt": "2026-10-20",
+  "sources": [
+    "https://epscape.com/series/pingviny-moei-mamy/people",
+    "https://www.afisha.ru/movie/pingviny-moiy-mamy-268962/cast/",
+    "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/",
+    "https://etokino.ru/serial/6586/actors/"
+  ],
+  "cast": [
+    {
+      "name": "Макар Хлебников",
+      "realName": null,
+      "role": "Актер",
+      "character": "Гоша",
+      "personUrl": "https://www.afisha.ru/people/makar-hlebnikov-729356/",
+      "kpId": "729356",
+      "foundOn": [
+        "https://epscape.com/series/pingviny-moei-mamy/people",
+        "https://www.afisha.ru/movie/pingviny-moiy-mamy-268962/cast/",
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/",
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Александра Урсуляк",
+      "realName": null,
+      "role": "Актриса",
+      "character": "Мама",
+      "personUrl": "https://www.afisha.ru/people/aleksandra-ursulyak-302387/",
+      "kpId": "302387",
+      "foundOn": [
+        "https://epscape.com/series/pingviny-moei-mamy/people",
+        "https://www.afisha.ru/movie/pingviny-moiy-mamy-268962/cast/",
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/",
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Алексей Агранович",
+      "realName": null,
+      "role": "Актер",
+      "character": "Папа",
+      "personUrl": "https://www.afisha.ru/people/aleksey-agranovich-341783/",
+      "kpId": "341783",
+      "foundOn": [
+        "https://epscape.com/series/pingviny-moei-mamy/people",
+        "https://www.afisha.ru/movie/pingviny-moiy-mamy-268962/cast/",
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/",
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Заур Гюльахмедов",
+      "realName": null,
+      "role": "Актер",
+      "character": "Амир",
+      "personUrl": "https://www.afisha.ru/people/zaur-gyulahmedov-732797/",
+      "kpId": "732797",
+      "foundOn": [
+        "https://epscape.com/series/pingviny-moei-mamy/people",
+        "https://www.afisha.ru/movie/pingviny-moiy-mamy-268962/cast/",
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/",
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Ирина Бакина",
+      "realName": null,
+      "role": "Актриса",
+      "character": "Соня",
+      "personUrl": "https://www.afisha.ru/people/irina-bakina-732798/",
+      "kpId": "732798",
+      "foundOn": [
+        "https://epscape.com/series/pingviny-moei-mamy/people",
+        "https://www.afisha.ru/movie/pingviny-moiy-mamy-268962/cast/",
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/",
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Александр Присмотров-Белов",
+      "realName": null,
+      "role": "Актер",
+      "character": "Игорек",
+      "personUrl": "https://www.afisha.ru/people/aleksandr-prismotrov-belov-732799/",
+      "kpId": "732799",
+      "foundOn": [
+        "https://epscape.com/series/pingviny-moei-mamy/people",
+        "https://www.afisha.ru/movie/pingviny-moiy-mamy-268962/cast/",
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/",
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Платон Саввин",
+      "realName": null,
+      "role": "Актер",
+      "character": "Виталик",
+      "personUrl": "https://www.afisha.ru/people/platon-savvin-732800/",
+      "kpId": "732800",
+      "foundOn": [
+        "https://epscape.com/series/pingviny-moei-mamy/people",
+        "https://www.afisha.ru/movie/pingviny-moiy-mamy-268962/cast/",
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/",
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Надежда Иванова",
+      "realName": null,
+      "role": "Актриса",
+      "character": "Настя",
+      "personUrl": "https://www.afisha.ru/people/nadezhda-ivanova-368362/",
+      "kpId": "368362",
+      "foundOn": [
+        "https://epscape.com/series/pingviny-moei-mamy/people",
+        "https://www.afisha.ru/movie/pingviny-moiy-mamy-268962/cast/",
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/"
+      ]
+    },
+    {
+      "name": "Степан Девонин",
+      "realName": null,
+      "role": "Актер",
+      "character": "Костя",
+      "personUrl": "https://www.afisha.ru/people/stepan-devonin-353088/",
+      "kpId": "353088",
+      "foundOn": [
+        "https://epscape.com/series/pingviny-moei-mamy/people",
+        "https://www.afisha.ru/movie/pingviny-moiy-mamy-268962/cast/",
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/"
+      ]
+    },
+    {
+      "name": "Александр Малой",
+      "realName": null,
+      "role": "Актер",
+      "character": "Саша Малой",
+      "personUrl": "https://www.afisha.ru/people/aleksandr-maloy-714941/",
+      "kpId": "714941",
+      "foundOn": [
+        "https://epscape.com/series/pingviny-moei-mamy/people",
+        "https://www.afisha.ru/movie/pingviny-moiy-mamy-268962/cast/"
+      ]
+    },
+    {
+      "name": "Наталия Мещанинова",
+      "realName": null,
+      "role": "Режиссер",
+      "character": null,
+      "personUrl": "https://www.afisha.ru/people/nataliya-meshchaninova-389990/",
+      "kpId": "389990",
+      "foundOn": [
+        "https://www.afisha.ru/movie/pingviny-moiy-mamy-268962/cast/"
+      ]
+    },
+    {
+      "name": "Саша Малой",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": "https://kino.mail.ru/person/780067_sasha_maloj/",
+      "kpId": null,
+      "foundOn": [
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/"
+      ]
+    },
+    {
+      "name": "Дарья Савельева",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": "https://kino.mail.ru/person/698424_darja_saveleva/",
+      "kpId": null,
+      "foundOn": [
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/"
+      ]
+    },
+    {
+      "name": "Денис Власенко",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": "https://kino.mail.ru/person/775916_denis_vlasenko/",
+      "kpId": null,
+      "foundOn": [
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/"
+      ]
+    },
+    {
+      "name": "Елизавета Ищенко",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": "https://kino.mail.ru/person/814968_elizaveta_ischenko/",
+      "kpId": null,
+      "foundOn": [
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/",
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Виктор Овсянников",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": "https://kino.mail.ru/person/775317_viktor_ovsjannikov/",
+      "kpId": null,
+      "foundOn": [
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/",
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Петр Баранчеев",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": "https://kino.mail.ru/person/462109_petr_barancheev/",
+      "kpId": null,
+      "foundOn": [
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/",
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Анастасия Имамова",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": "https://kino.mail.ru/person/501045_anastasija_imamova/",
+      "kpId": null,
+      "foundOn": [
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/",
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Степан Риваль",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": "https://kino.mail.ru/person/859580_stepan_rival/",
+      "kpId": null,
+      "foundOn": [
+        "https://kino.mail.ru/series_932003_pingvini_moei_mami/roles/",
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Анна Осипова",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Хетаг Гасиев",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Зара Багирова",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Денис Кузнецов",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Лия Медведева",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Елена Брыткова",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    },
+    {
+      "name": "Надежда Степанова",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/6586/actors/"
+      ]
+    }
+  ]
+}

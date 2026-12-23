@@ -1,0 +1,29 @@
+---
+import type { Title } from '../lib/schemas.ts';
+import { titleUrl } from '../lib/load.ts';
+import Poster from './Poster.astro';
+
+interface Props {
+  title: Title;
+  /** Число подтверждённых профилей в составе */
+  actors?: number;
+}
+
+const { title, actors = 0 } = Astro.props;
+const name = title.titleRu || title.title;
+const url = titleUrl(title.kpId);
+---
+
+<a href={url} class="card group block overflow-hidden transition hover:border-brand-200 hover:shadow-md">
+  <Poster url={title.poster} alt={`Постер: ${name}`} />
+  <div class="space-y-1.5 p-3">
+    <p class="line-clamp-2 font-medium leading-snug text-ink-900 group-hover:text-brand-700">
+      {name}
+    </p>
+    <p class="flex flex-wrap items-center gap-2 text-xs text-ink-500">
+      <span class="badge-type">{title.type === 'series' ? 'сериал' : 'фильм'}</span>
+      {title.year && <span>{title.year}</span>}
+      {actors > 0 && <span>{actors} в каталоге</span>}
+    </p>
+  </div>
+</a>

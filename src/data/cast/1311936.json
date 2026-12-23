@@ -1,0 +1,471 @@
+{
+  "kpId": "1311936",
+  "title": "Трудные подростки",
+  "type": "series",
+  "fetchedAt": "2026-10-20",
+  "sources": [
+    "https://epscape.com/series/trudnye-podrostki/people",
+    "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/",
+    "https://etokino.ru/serial/531/actors/"
+  ],
+  "cast": [
+    {
+      "name": "Никита Волков",
+      "realName": null,
+      "role": "Актер",
+      "character": "Антон Ковалёв, футболист, тренер команды трудных подростков",
+      "personUrl": "https://www.afisha.ru/people/nikita-volkov-281127/",
+      "kpId": "281127",
+      "foundOn": [
+        "https://epscape.com/series/trudnye-podrostki/people",
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/",
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Vilma Kutavičiūtė",
+      "realName": null,
+      "role": null,
+      "character": "Вероника Александровна, преподаватель ИЗО",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/trudnye-podrostki/people"
+      ]
+    },
+    {
+      "name": "Виталий Андреев",
+      "realName": null,
+      "role": "Актер",
+      "character": "Фил",
+      "personUrl": "https://www.afisha.ru/people/vitaliy-andreev-428690/",
+      "kpId": "428690",
+      "foundOn": [
+        "https://epscape.com/series/trudnye-podrostki/people",
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/",
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Глеб Калюжный",
+      "realName": null,
+      "role": "Актер",
+      "character": "Макс",
+      "personUrl": "https://www.afisha.ru/people/gleb-kalyuzhniy-437010/",
+      "kpId": "437010",
+      "foundOn": [
+        "https://epscape.com/series/trudnye-podrostki/people",
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/",
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Анастасия Крылова",
+      "realName": null,
+      "role": "Актриса",
+      "character": "Лена",
+      "personUrl": "https://www.afisha.ru/people/anastasiya-krylova-685643/",
+      "kpId": "685643",
+      "foundOn": [
+        "https://epscape.com/series/trudnye-podrostki/people",
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/",
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Владимир Гарцунов",
+      "realName": null,
+      "role": "Актер",
+      "character": "Платон",
+      "personUrl": "https://www.afisha.ru/people/vladimir-garcunov-687767/",
+      "kpId": "687767",
+      "foundOn": [
+        "https://epscape.com/series/trudnye-podrostki/people",
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/",
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Тимофей Елецкий",
+      "realName": null,
+      "role": "Актер",
+      "character": "Гена",
+      "personUrl": "https://www.afisha.ru/people/timofey-eleckiy-394377/",
+      "kpId": "394377",
+      "foundOn": [
+        "https://epscape.com/series/trudnye-podrostki/people",
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/",
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Мила Ершова",
+      "realName": null,
+      "role": null,
+      "character": "Яна",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/trudnye-podrostki/people",
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Алёна Швиденкова",
+      "realName": null,
+      "role": "Актриса",
+      "character": "Женя",
+      "personUrl": "https://www.afisha.ru/people/alena-shvidenkova-681570/",
+      "kpId": "681570",
+      "foundOn": [
+        "https://epscape.com/series/trudnye-podrostki/people",
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/",
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Святослав Рогожан",
+      "realName": null,
+      "role": null,
+      "character": "Никита",
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://epscape.com/series/trudnye-podrostki/people",
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Александр Лыков",
+      "realName": null,
+      "role": "Актер",
+      "character": "Герман, директор Центра помощи трудным подросткам",
+      "personUrl": "https://www.afisha.ru/people/aleksandr-lykov-289127/",
+      "kpId": "289127",
+      "foundOn": [
+        "https://epscape.com/series/trudnye-podrostki/people",
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/",
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Григорий Калинин",
+      "realName": null,
+      "role": "Актер",
+      "character": null,
+      "personUrl": "https://www.afisha.ru/people/grigoriy-kalinin-317467/",
+      "kpId": "317467",
+      "foundOn": [
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/"
+      ]
+    },
+    {
+      "name": "Вильма Кутавичюте",
+      "realName": null,
+      "role": "Актриса",
+      "character": null,
+      "personUrl": "https://www.afisha.ru/people/vilma-kutavichyute-410218/",
+      "kpId": "410218",
+      "foundOn": [
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/"
+      ]
+    },
+    {
+      "name": "Анна Уколова",
+      "realName": null,
+      "role": "Актриса",
+      "character": null,
+      "personUrl": "https://www.afisha.ru/people/anna-ukolova-277550/",
+      "kpId": "277550",
+      "foundOn": [
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/"
+      ]
+    },
+    {
+      "name": "Станислав Колесниченко",
+      "realName": null,
+      "role": "Актер",
+      "character": null,
+      "personUrl": "https://www.afisha.ru/people/stanislav-kolesnichenko-687768/",
+      "kpId": "687768",
+      "foundOn": [
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/"
+      ]
+    },
+    {
+      "name": "Андрей Капустин",
+      "realName": null,
+      "role": "Актер",
+      "character": null,
+      "personUrl": "https://www.afisha.ru/people/andrey-kapustin-355828/",
+      "kpId": "355828",
+      "foundOn": [
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/"
+      ]
+    },
+    {
+      "name": "Александр Назаров",
+      "realName": null,
+      "role": "Актер",
+      "character": null,
+      "personUrl": "https://www.afisha.ru/people/aleksandr-nazarov-266620/",
+      "kpId": "266620",
+      "foundOn": [
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/"
+      ]
+    },
+    {
+      "name": "Иван Чернов",
+      "realName": null,
+      "role": "Актер",
+      "character": null,
+      "personUrl": "https://www.afisha.ru/people/ivan-chernov-313951/",
+      "kpId": "313951",
+      "foundOn": [
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/"
+      ]
+    },
+    {
+      "name": "Рустам Ильясов",
+      "realName": null,
+      "role": "Режиссер",
+      "character": null,
+      "personUrl": "https://www.afisha.ru/people/rustam-ilyasov-411872/",
+      "kpId": "411872",
+      "foundOn": [
+        "https://www.afisha.ru/movie/trudnye-podrostki-258536/cast/"
+      ]
+    },
+    {
+      "name": "Сергей Новосад",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Дмитрий Ратомский",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Анастасия Красовская",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Дарья Алыпова",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Екатерина Молоховская",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Александр Штендлер",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Алина Воскресенская",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Даша Верещагина",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Ингрид Олеринская",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Олег Грисевич",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Денис Бондарков",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Данила Шубнов",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Екатерина Мадалинская",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Николай Рыбников",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Дмитрий Лунев",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Борис Мокроусов",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Наталья Голодова",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Алексей Воробьёв",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Екатерина Матвиенко",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Сергей Бородин",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    },
+    {
+      "name": "Родион Белецкий",
+      "realName": null,
+      "role": null,
+      "character": null,
+      "personUrl": null,
+      "kpId": null,
+      "foundOn": [
+        "https://etokino.ru/serial/531/actors/"
+      ]
+    }
+  ]
+}

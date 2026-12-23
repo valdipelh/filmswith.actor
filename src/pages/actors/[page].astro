@@ -1,0 +1,287 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AlphabetNav from '../../components/AlphabetNav.astro';
+import ActorCard from '../../components/ActorCard.astro';
+import CatalogPersonCard from '../../components/CatalogPersonCard.astro';
+import Pagination from '../../components/Pagination.astro';
+import { people, catalogActors } from '../../lib/load.ts';
+import { SITE_NAME, canonicalUrl } from '../../lib/seo.ts';
+import { PEOPLE_PER_PAGE, paginate, slicePage } from '../../lib/pagination.ts';
+
+// Объединяем курируемые профили и полный каталог в единый список.
+// Курируемые идут первыми (у них есть профиль), затем остальные из каталога.
+const catalogOnly = catalogActors.filter((a) => !a.profileSlug);
+
+interface UnifiedEntry {
+ type: 'curated' | 'catalog';
+ name: string;
+ sex: string;
+ works: number;
+ photo: string | null;
+ slug: string | null;
+ emerging?: boolean;
+}
+
+const unified: UnifiedEntry[] = [
+ ...people.map((p): UnifiedEntry => ({
+  type: 'curated',
+  name: p.name,
+  sex: p.sex,
+  works: p.credits.length,
+  photo: p.photo,
+  slug: p.slug,
+  emerging: p.emerging,
+ })),
+ ...catalogOnly.map((a): UnifiedEntry => ({
+  type: 'catalog',
+  name: a.name,
+  sex: 'unknown',
+  works: a.works,
+  photo: a.photo,
+  slug: null,
+ })),
+];
+
+const total = unified.length;
+const curatedCount = people.length;
+const catalogCount = catalogOnly.length;
+
+export function getStaticPaths() {
+ const catalogOnlyCount = catalogActors.filter((a) => !a.profileSlug).length;
+ const totalPages = Math.max(1, Math.ceil((people.length + catalogOnlyCount) / PEOPLE_PER_PAGE));
+ const paths = [];
+ for (let i = 1; i <= totalPages; i++) {
+  paths.push({ params: { page: String(i) } });
+ }
+ return paths;
+}
+
+const pageNum = Number(Astro.params.page);
+const pagination = paginate({ page: pageNum, total, perPage: PEOPLE_PER_PAGE });
+const pageItems = slicePage(unified, pageNum, PEOPLE_PER_PAGE);
+
+// Алфавитные группы для текущей страницы (для якорей)
+const groupsOnPage = (() => {
+ const map = new Map<string, UnifiedEntry[]>();
+ for (const entry of pageItems) {
+  const surname = entry.name.trim().split(/\s+/).pop() ?? entry.name;
+  const letter = surname.charAt(0).toUpperCase();
+  const key = /[А-ЯЁ]/.test(letter) ? letter : '#';
+  const list = map.get(key) ?? [];
+  list.push(entry);
+  map.set(key, list);
+ }
+ return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], 'ru'));
+})();
+
+const buildUrl = (n: number) => (n === 1 ? '/actors/' : `/actors/${n}/`);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: pageNum === 1 ? `Каталог актёров — ${total} имён` : `Каталог актёров, страница ${pageNum}`,
+    url: canonicalUrl(pageNum === 1 ? '/actors/' : `/actors/${pageNum}/`),
+    inLanguage: 'ru-RU',
+    ...(pageItems.length
+      ? {
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListOrder: 'https://schema.org/ItemListOrderAscending',
+            numberOfItems: total,
+            itemListElement: pageItems.map((entry, i) => ({
+              '@type': 'ListItem',
+              position: (pageNum - 1) * PEOPLE_PER_PAGE + i + 1,
+              name: entry.name,
+              ...(entry.slug ? { url: canonicalUrl(`/${entry.slug}`) } : {}),
+            })),
+          },
+        }
+      : {}),
+  },
+];
+---
+
+<BaseLayout
+ title={
+   pageNum === 1
+     ? `Каталог актёров и актрис — ${total} имён | ${SITE_NAME}`
+     : `Каталог актёров и актрис, страница ${pageNum} — ${total} имён | ${SITE_NAME}`
+ }
+ description={`${total} актёров и актрис: ${curatedCount} профилей с фильмографией и ${catalogCount} из составов фильмов и сериалов. Фильтры, пагинация.`}
+ path={pageNum === 1 ? '/actors/' : `/actors/${pageNum}/`}
+ jsonLd={jsonLd}
+ noindex={pageNum > 1}
+ prevPage={pagination.prev ? buildUrl(pagination.prev) : null}
+ nextPage={pagination.next ? buildUrl(pagination.next) : null}
+>
+ <div class="container-page py-12">
+  <header>
+   <h1 class="text-3xl font-extrabold sm:text-4xl">Каталог актёров</h1>
+   <p class="mt-3 max-w-2xl text-ink-600">
+    {total} имён: {curatedCount} профилей с подтверждённой фильмографией
+    и {catalogCount} из составов фильмов и сериалов каталога.
+   </p>
+  </header>
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+  <div>
+   <div class="flex flex-wrap items-center gap-3">
+    <div class="flex gap-1 rounded-full bg-ink-100 p-1" role="group" aria-label="Фильтр по типу">
+     <button
+      type="button"
+      data-filter-type=""
+      class="rounded-full px-4 py-1.5 text-sm font-medium text-ink-600 transition hover:text-ink-900"
+     >
+      Все
+     </button>
+     <button
+      type="button"
+      data-filter-type="curated"
+      class="rounded-full px-4 py-1.5 text-sm font-medium text-ink-600 transition hover:text-ink-900"
+     >
+      С профилем
+     </button>
+     <button
+      type="button"
+      data-filter-type="catalog"
+      class="rounded-full px-4 py-1.5 text-sm font-medium text-ink-600 transition hover:text-ink-900"
+     >
+      Из каталога
+     </button>
+    </div>
+   </div>
+
+   <div class="mt-6">
+    <AlphabetNav />
+   </div>
+
+   <div class="mt-8 space-y-10">
+    {groupsOnPage.map(([letter, list]) => (
+     <section id={`letter-${encodeURIComponent(letter)}`} data-letter-group={letter}>
+      <h2 class="font-display text-xl font-bold text-ink-400">{letter}</h2>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+       {list.map((entry) =>
+        entry.type === 'curated' ? (
+         <div data-actor data-name={entry.name.toLowerCase()} data-entry-type="curated">
+          <ActorCard
+           person={{
+            slug: entry.slug!,
+            name: entry.name,
+            nameAlt: [],
+            sex: entry.sex as 'male' | 'female' | 'unknown',
+            birthDate: null,
+            birthPlace: null,
+            bio: '',
+            emerging: entry.emerging ?? false,
+            firstRole: null,
+            careerStart: null,
+            photo: entry.photo,
+            photoAlt: null,
+            credits: [],
+            sources: [],
+            verification: 'verified',
+            addedAt: '',
+            updatedAt: '',
+           }}
+           works={entry.works}
+          />
+         </div>
+        ) : (
+         <div data-actor data-name={entry.name.toLowerCase()} data-entry-type="catalog">
+          <CatalogPersonCard
+           name={entry.name}
+           photo={entry.photo}
+           works={entry.works}
+           href={null}
+          />
+         </div>
+        ),
+       )}
+      </div>
+     </section>
+    ))}
+   </div>
+
+   <Pagination
+    pages={pagination.pages}
+    current={pageNum}
+    prev={pagination.prev}
+    next={pagination.next}
+    totalPages={pagination.totalPages}
+    buildUrl={buildUrl}
+   />
+
+   <p class="mt-10 text-sm text-ink-500" data-empty-state hidden>
+    Никого не нашли. Попробуйте другое имя или сбросьте фильтры.
+   </p>
+  </div>
+
+  <aside class="space-y-4 lg:sticky lg:top-20 lg:self-start">
+   <div class="card p-5">
+    <h2 class="font-display text-sm font-bold uppercase tracking-wider text-ink-500">
+     Как читать каталог
+    </h2>
+    <ul class="mt-3 space-y-2 text-sm text-ink-600">
+     <li><span class="badge-new mr-2">новое имя</span>редакционная отметка</li>
+     <li><span class="badge-type mr-2">профиль</span>есть полная фильмография</li>
+     <li>Число работ — по данным каталога</li>
+    </ul>
+   </div>
+  </aside>
+  </div>
+ </div>
+</BaseLayout>
+
+<script>
+ const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter-type]'));
+ const actors = Array.from(document.querySelectorAll<HTMLElement>('[data-actor]'));
+ const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-letter-group]'));
+ const emptyState = document.querySelector<HTMLElement>('[data-empty-state]');
+
+ function apply(type: string, query: string): void {
+  const needle = query.trim().toLowerCase().replace(/ё/g, 'е');
+  let visible = 0;
+
+  for (const actor of actors) {
+   const name = (actor.dataset.name ?? '').replace(/ё/g, 'е');
+   const entryType = actor.dataset.entryType ?? '';
+   const matchType = !type || entryType === type;
+   const matchName = !needle || name.includes(needle);
+   const show = matchType && matchName;
+   actor.hidden = !show;
+   if (show) visible += 1;
+  }
+
+  for (const group of groups) {
+   const anyVisible = Array.from(group.querySelectorAll<HTMLElement>('[data-actor]')).some(
+    (actor) => !actor.hidden,
+   );
+   group.hidden = !anyVisible;
+  }
+
+  if (emptyState) emptyState.hidden = visible > 0;
+
+  for (const button of buttons) {
+   const active = (button.dataset.filterType ?? '') === type;
+   button.classList.toggle('bg-white', active);
+   button.classList.toggle('text-ink-900', active);
+   button.classList.toggle('shadow-sm', active);
+   button.classList.toggle('text-ink-600', !active);
+  }
+ }
+
+ for (const button of buttons) {
+  button.addEventListener('click', () => {
+   const type = button.dataset.filterType ?? '';
+   const params = new URLSearchParams(location.search);
+   if (type) params.set('type', type);
+   else params.delete('type');
+   history.replaceState(null, '', params.toString() ? `?${params}` : location.pathname);
+   apply(type, params.get('q') ?? '');
+  });
+ }
+
+ const params = new URLSearchParams(location.search);
+ apply(params.get('type') ?? '', params.get('q') ?? '');
+</script>
